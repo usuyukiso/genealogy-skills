@@ -53,7 +53,7 @@ or into your personal skills (`~/.claude/skills/`) to use them across projects. 
 
 The skill starts by itself when your request fits it — just describe the task in Claude Code (or start it directly with `/genealogy-biography`), for example:
 
-- *"Write a biography of Evdokiya Lapina from the table `sources/people_all.xlsx`."*
+- *"Write a biography of Evdokiya Lapina from the table `sources/main_docs/people_all.xlsx`."*
 - *"Update the page of Grigory Pisarev: add the 1943 loss report and quote it."*
 - *"Write a biography from these three metric-book scans on Yandex Archive."*
 

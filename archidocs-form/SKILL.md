@@ -1,11 +1,11 @@
 ---
 name: archidocs-form
-description: Build the Archidocs upload form (.xlsx, one row per person — Фамилия, Имя, Отчество, Год рождения, Тип документа, Год документа, Место события, Название документа, Архивный шифр, Название файла, Комментарий) from rows of sources/people_all.xlsx (sheet «people_all») that the user has already checked, modernizing church names and patronymics (Татиана → Татьяна, Иоанн → Иван, «Петров» → Петрович); put it with its scans into archidocs_ready_to_send_part.N; keep earlier parts in sync with later corrections in people_all. Use when the user asks for the Archidocs form / форму для Archidocs / archidocs_ready_to_send / form_output_*.xlsx. Transcribing scans into people_all is the scans-to-people-all skill and comes first.
+description: Build the Archidocs upload form (.xlsx, one row per person — Фамилия, Имя, Отчество, Год рождения, Тип документа, Год документа, Место события, Название документа, Архивный шифр, Название файла, Комментарий) from rows of sources/main_docs/people_all.xlsx (sheet «people_all») that the user has already checked, modernizing church names and patronymics (Татиана → Татьяна, Иоанн → Иван, «Петров» → Петрович); put it with its scans into archidocs_ready_to_send_part.N; keep earlier parts in sync with later corrections in people_all. Use when the user asks for the Archidocs form / форму для Archidocs / archidocs_ready_to_send / form_output_*.xlsx. Transcribing scans into people_all is the scans-to-people-all skill and comes first.
 ---
 
 # people_all → Archidocs form
 
-**Only from checked rows.** The source is `sources/people_all.xlsx`, sheet `people_all` (called
+**Only from checked rows.** The source is `sources/main_docs/people_all.xlsx`, sheet `people_all` (called
 «people_all2» before 2026-11-01; the older master sheet is now `people_all_orig` and is not used
 here; columns are found by their headers in row 2), after
 the user has verified the rows (yellow fills he removed are settled readings; doubts he left
@@ -28,7 +28,7 @@ the user site-packages): `$SK` below.
 ## 2. Build the form
 
 ```bash
-python3 $SK/people_all_to_form.py sources/people_all.xlsx <TEMPLATE_FORM.xlsx> <OUT.xlsx> scan1.jpg scan2.jpg …
+python3 $SK/people_all_to_form.py sources/main_docs/people_all.xlsx <TEMPLATE_FORM.xlsx> <OUT.xlsx> scan1.jpg scan2.jpg …
 ```
 
 - Takes the people_all rows whose FileName is one of the given scans, in sheet order (so

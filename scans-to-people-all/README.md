@@ -4,7 +4,7 @@ Languages: [English](README.md) / [Русский](README.ru.md) / [Україн
 
 Part of the [genealogy-skills](../README.md) set.
 
-Copies a confession list (or a metric book, or a similar parish register) from the scans into the spreadsheet `sources/people_all.xlsx`, sheet `people_all` — one row per person, **exactly as written in the document** (Татиана, Иоанн, отчество «Петров»). Then it stops and waits for you to check the rows.
+Copies a confession list (or a metric book, or a similar parish register) from the scans into the spreadsheet `sources/main_docs/people_all.xlsx`, sheet `people_all` — one row per person, **exactly as written in the document** (Татиана, Иоанн, отчество «Петров»). Then it stops and waits for you to check the rows.
 
 ## How to start
 

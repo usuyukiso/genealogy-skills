@@ -1,4 +1,4 @@
-"""Append rows of raw (document-spelling) forms to sources/people_all.xlsx → sheet «people_all».
+"""Append rows of raw (document-spelling) forms to sources/main_docs/people_all.xlsx → sheet «people_all».
 
 Usage: python3 to_people_all.py SRC OUT [--estate=крестьянин|военный] raw_form.xlsx …
 Without --estate: военный for paths containing "part.1", else крестьянин (the 1900 batches).

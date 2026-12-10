@@ -12,7 +12,7 @@ The skill starts by itself when your request fits it — just describe the task 
 
 - "Check the table on Lapina."
 - "What does the table say about Grigory's children?"
-- "Write a biography from the table `sources/people_all.xlsx`" — then genealogy-biography uses this skill to read the table.
+- "Write a biography from the table `sources/main_docs/people_all.xlsx`" — then genealogy-biography uses this skill to read the table.
 
 Or start it directly: `/chronology-table <file>`.
 

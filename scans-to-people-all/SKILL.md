@@ -1,18 +1,18 @@
 ---
 name: scans-to-people-all
-description: Transcribe scans of a confession list (исповедная роспись), metric book or similar parish register into sources/people_all.xlsx (sheet «people_all») — one row per person, in the document spelling, with household numbers, per-sex running numbers, ages, relations and yellow-marked doubtful readings — then stop for the user's check. Use whenever the user asks to digitize / оцифровать / внести в табличку / в people_all from scans like sources/_vinnik/1900_ispoved_Stanichne_DAHO_40-110-914_*/…_scanNNN_pageNNN.jpg. The next step, the Archidocs upload form from the checked rows, is the archidocs-form skill. Not for reading a metric book through for research with an internal frame-by-frame index — that is metric-book-index.
+description: Transcribe scans of a confession list (исповедная роспись), metric book or similar parish register into sources/main_docs/people_all.xlsx (sheet «people_all») — one row per person, in the document spelling, with household numbers, per-sex running numbers, ages, relations and yellow-marked doubtful readings — then stop for the user's check. Use whenever the user asks to digitize / оцифровать / внести в табличку / в people_all from scans like sources/_vinnik/1900_ispoved_Stanichne_DAHO_40-110-914_*/…_scanNNN_pageNNN.jpg. The next step, the Archidocs upload form from the checked rows, is the archidocs-form skill. Not for reading a metric book through for research with an internal frame-by-frame index — that is metric-book-index.
 ---
 
 # Scans → people_all
 
 **Order of work (user's rule, 2026-10-28):**
 1. Transcribe scans in the **document spelling** (Татиана, Иоанн, отчество «Петров/Петрова»).
-2. Append them to `sources/people_all.xlsx`, sheet `people_all` (§5). people_all stays **as in the original** — never modernize there.
+2. Append them to `sources/main_docs/people_all.xlsx`, sheet `people_all` (§5). people_all stays **as in the original** — never modernize there.
 3. The user verifies/corrects the rows in people_all. **This skill ends here.**
 4. Only then, as a separate step, the **archidocs-form** skill builds the Archidocs form from
    people_all with modernized names (Татьяна, Иван, отчество «Петрович/Петровна»).
 
-**Sheets of `sources/people_all.xlsx`** (renamed by the user 2026-11-01):
+**Sheets of `sources/main_docs/people_all.xlsx`** (renamed by the user 2026-11-01):
 - `people_all` — the working sheet for confession-list data, the one this skill writes to (was
   «people_all2»). Row 1 = the user's group notes («Данные со сканов», «Отчество или фамилия
   курсивом — добавлено мной (не было в оригинальном документе)», «1 — внес в дерево эту
@@ -95,7 +95,7 @@ Write a `rows.json` in the scratchpad (format in the script docstring) and run
 `python3 .claude/skills/scans-to-people-all/scripts/build_form.py rows.json SCRATCH/raw_part.N.xlsx`
 (plain `python3`, not `-I` — openpyxl is in user site-packages). This is only an intermediate file.
 
-## 5. Append to sources/people_all.xlsx → sheet people_all (document spelling)
+## 5. Append to sources/main_docs/people_all.xlsx → sheet people_all (document spelling)
 Sheet `people_all`, one row per person (columns by their headers in row 2): Год 1900, DocType Confession_book,
 detailed/фонд as in the existing 1900 Винники rows, нас.пункт Винники / Брижанев / Лычев / Пивнев,
 Page `228` or `'227об'`, Сословие военный (part.1) / крестьянин (part.2+; check the section heading),

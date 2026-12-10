@@ -4,7 +4,7 @@ Sprachen: [English](README.md) / [Русский](README.ru.md) / [Україн�
 
 Teil der Sammlung [genealogy-skills](../README.de.md).
 
-Überträgt eine Beichtliste (oder ein Kirchenbuch oder ein ähnliches kirchliches Register) von den Scans in die Tabelle `sources/people_all.xlsx`, Blatt `people_all` — eine Zeile pro Person, **genau wie im Dokument geschrieben** (Татиана, Иоанн, Vatersname «Петров»). Danach hält er an und wartet, bis Sie die Zeilen geprüft haben.
+Überträgt eine Beichtliste (oder ein Kirchenbuch oder ein ähnliches kirchliches Register) von den Scans in die Tabelle `sources/main_docs/people_all.xlsx`, Blatt `people_all` — eine Zeile pro Person, **genau wie im Dokument geschrieben** (Татиана, Иоанн, Vatersname «Петров»). Danach hält er an und wartet, bis Sie die Zeilen geprüft haben.
 
 ## Wie starten
 

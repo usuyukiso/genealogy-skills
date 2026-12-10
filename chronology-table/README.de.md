@@ -12,7 +12,7 @@ Der Skill startet von selbst, wenn Ihre Bitte zu ihm passt — beschreiben Sie d
 
 - „Prüfe die Tabelle zu Lapina“
 - „Was sagt die Tabelle über Grigoris Kinder?“
-- „Schreibe die Biografie nach der Tabelle `sources/people_all.xlsx`“ — dann liest genealogy-biography die Tabelle mit diesem Skill.
+- „Schreibe die Biografie nach der Tabelle `sources/main_docs/people_all.xlsx`“ — dann liest genealogy-biography die Tabelle mit diesem Skill.
 
 Oder direkt starten: `/chronology-table <Datei>`.
 
