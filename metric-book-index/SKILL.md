@@ -94,6 +94,8 @@ After each year (or session):
   any new conflict («Статус: открыт»).
 - `reviewed_documents.md`: the delo, frames, years read, what was searched, result
   (including «Анисимовых нет»), what remains.
+- Sheet `people_all` of `sources/_main_docs/people_all.xlsx`: one «не оцифровано» row per
+  village per document for every village seen (scans-to-people-all, § 7).
 - A missing year or frame is recorded as missing, not as «no such event».
 
 ## 4. Report to the user

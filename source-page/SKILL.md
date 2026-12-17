@@ -285,7 +285,9 @@ real title, describe the delo in plain words, uncoloured. Facts read on the cove
 2. `mkdocs.yml` → `nav:` under the matching group, same order.
 3. `internal/checks/documents_check_list.md`: `- [ ] A1292 — <title> — создано <date>
    (<scan files, what is uncertain>)`; update the counters «Всего» and the section count.
-4. `internal/checks/reviewed_documents.md`: the review, with frames and → [ID].
+4. `internal/checks/reviewed_documents.md`: the review, with frames and → [ID]. Parish
+   material: every other village seen in the delo → a «не оцифровано» row in sheet
+   `people_all` of `people_all.xlsx` (scans-to-people-all, § 7).
 5. `research_open_questions.md`: doubts, contradictions, TODOs.
 6. `cd family_tree_github && .venv/bin/mkdocs build --strict` — fix every warning.
 

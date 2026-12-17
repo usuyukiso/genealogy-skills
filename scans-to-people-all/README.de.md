@@ -22,6 +22,7 @@ Oder direkt starten: `/scans-to-people-all <Scans>`.
 - Schwer lesbare Wörter sind **gelb hinterlegt** mit dem Vermerk «читается неуверенно (А / Б)» („unsicher gelesen“) — Sie prüfen sie am Scan und entfernen die Markierung.
 - Nach- oder Vatersnamen, die im Dokument selbst nicht stehen, sind kursiv.
 - Ein kurzer Bericht: wie viele Personen pro Blatt, wie viele unsichere Lesungen.
+- Jedes Dorf, das in einem Dokument gesehen, aber nicht digitalisiert wurde, bekommt eine Zeile mit dem Vermerk «не оцифровано» („nicht digitalisiert“) — so ist `people_all` auch die Liste aller geprüften Dörfer je Dokument, auch mit negativen Ergebnissen.
 
 **Nächster Schritt:** Wenn Sie die Zeilen geprüft haben, bitten Sie um das Archidocs-Formular — das ist der Skill [archidocs-form](../archidocs-form/README.de.md).
 

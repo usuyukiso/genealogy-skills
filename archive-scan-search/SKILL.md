@@ -121,6 +121,9 @@ Turn the raw list into `family_tree_github/internal/checks/kpb_<uyezd>_places.md
   reviewed (OCR of all frames; which delos by eye), what was searched (exact fragments),
   result — found → delos/frames (and [A…] if a source page was made), not found →
   «искали …, не нашли», with the OCR limitation; what remains unreviewed.
+- Parish material (confession lists, revisions, metric books): the villages seen also go to
+  sheet `people_all` of `people_all.xlsx`, one «не оцифровано» row per village per document
+  (scans-to-people-all, § 7).
 - A find about a family member becomes a site source page only when the user asks; then
   copy that delo's frames into a separate folder named as in the
   velikie-org rule (`<year>_krestyan_pozemeln_bank_<place>_<person>_RGIA-592-<op>-<delo>`)

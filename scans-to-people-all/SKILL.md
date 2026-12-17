@@ -117,3 +117,21 @@ Tell the user: number of people per leaf and where the rows went. Uncertain read
 in chat — they are in sheet people_all itself (yellow fill + «… читается неуверенно (А / Б)» in
 additional info); just give their count. Do mention clerk anomalies kept as written (e.g. «третьего
 брака» husband with «жена 2 брака») — in the chat only, no note in the sheet.
+
+## 7. Villages looked at but not digitized — «не оцифровано» rows (user's rule, 2026-12-06 / 12-17)
+Sheet `people_all` is also the **list of every village checked in every document**. Whenever a
+delo / scan folder is read — by this skill, metric-book-index, familysearch-film-reader,
+source-page or a quick «есть ли наши деревни» look — add **one row per village per document**
+for every village seen (ours and others), unless its residents are already in the sheet by name.
+A negative result (none of ours) still gets its rows.
+- Columns (by headers): Год, DocType, detailed (title of the record set with church/parish and
+  year), фонд (`39-1-2505 ГАПО`), нас.пункт (village as written, without «[?]»), Page (`64`,
+  `'64об'`; a leaf inferred from neighbouring frames → `'63об [?]'`), Family # / Двор № (first
+  двор), additional info, the «не оцифровано» column, FileName (scan folder/file of the frame).
+- additional info: `двор 46–48; в документе — «деревни Гришина»` — дворы, owner if written,
+  the heading verbatim; a doubtful name → «[?]» in the quote, «читается неуверенно» and a
+  **yellow** нас.пункт cell. An unread name → нас.пункт `[не прочитано]` + what is visible.
+- Style of the sheet's last row; models: rows 3901–3983 (Воронич 1754), 3984–4000 (Утретки 1742).
+- When a village is digitized later, replace its «не оцифровано» row by the residents' rows.
+- Also log the review in `internal/checks/reviewed_documents.md` (with «внесено в people_all,
+  строки …») and the delo row in `metric_books_status.xlsx` → `funds_status`.

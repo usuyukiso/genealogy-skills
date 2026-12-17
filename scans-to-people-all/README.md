@@ -22,6 +22,7 @@ Or start it directly: `/scans-to-people-all <scans>`.
 - Words that are hard to read are **filled yellow** with a note «читается неуверенно (А / Б)» ("uncertain reading: A / B") — you check them against the scan and remove the fill.
 - Surnames or patronymics that are not written in the document are in italics.
 - A short report: how many people on each leaf, how many doubtful readings.
+- Every village seen in a document but not digitized gets one row marked «не оцифровано» ("not digitized") — so `people_all` is also the list of all villages checked, document by document, including negative results.
 
 **Next step:** after you have checked the rows, ask for the Archidocs form — that is the [archidocs-form](../archidocs-form/README.md) skill.
 

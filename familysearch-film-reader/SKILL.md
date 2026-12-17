@@ -141,7 +141,9 @@ delo (Год, месяц of the review, Архив, Архив расшифро�
 `scripts/funds_status_add.py in.xlsx out.xlsx rows.json` (same copy-check-replace routine).
 If the delo already has a row (same Архив + Фонд + Опись + Дело), the script replaces it
 instead of adding a second one. The md registry
-`reviewed_documents.md` is kept too — both, always.
+`reviewed_documents.md` is kept too — both, always. And the villages seen go to sheet
+`people_all` of `people_all.xlsx`, one «не оцифровано» row per village per document
+(scans-to-people-all, § 7).
 
 ## 5. File names for the user's downloads
 
