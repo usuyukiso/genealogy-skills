@@ -17,8 +17,9 @@ Or directly: `/familysearch-film-reader <link> <village>`.
 ## What you get
 
 - Record numbers by part (births, marriages, deaths) with the frame of each; the godparents in those records.
+- Records of other villages where people of your village are godparents or marriage guarantors (column «Упоминания»; 0 with a note if none).
 - A table for the landowner's other villages: record numbers only, as statistics.
-- Rows in `sources/main_docs/metric_books_status.ods`: the book's totals and one row per village, record numbers in cell comments, statistics-only cells in grey.
+- Rows in `sources/_main_docs/metric_books_status.xlsx`: the book's totals and one row per village, record numbers in cell comments, statistics-only cells in grey.
 - Ready file names for the records you will download (`1771.02.24_No.10_birth_sel.Gorkukhina…_LadinoVoskresensk`).
 - Doubtful records (e.g. a peasant of the same owner with no village named).
 - An entry in the review log `internal/checks/reviewed_documents.md`. The website is not changed.

@@ -14,7 +14,8 @@ number for each. The user downloads the images; Claude downloads nothing.
 1. Search targets, in three tiers:
    - **main village** the user named (now e.g. Горькухино) — every record, with its
      **godparents** (восприемники / поручители): who they are and where from; and every
-     record elsewhere where a person from the main village is a godparent;
+     record elsewhere where a person from the main village is a godparent or поручитель
+     (goes into J «Упоминания», § 4 — never left empty);
    - **other villages of the same landowner** (if the main village is a помещичья one —
      e.g. вдова Авдотья Михайлова дочь Лихарева for Горькухино: Хмелище, Бибеево, Антипово…).
      Relatives are likely to turn up there later, but now they are **statistics only**:
@@ -87,18 +88,27 @@ page and a title «Книга … церкви села …».
   parishes or years — look at them only if the user asks.
 - Tell the user in a few words what you are doing every few batches; the reading is long.
 
-## 4. Status table `sources/main_docs/metric_books_status.ods`
+## 4. Status table `sources/_main_docs/metric_books_status.xlsx`
+
+(Until 2026-12-16 it was `.ods`; the old file is `sources/backup/_backup_metric_books_status_2026-12-16.ods`.)
 
 Sheet `metric_books_status`, one block per parish and year (model: Ладино-Воскресенская
 1764–1771, Теребени 1784). Columns: A `Metric`, B `Метрическая книга`, C parish, D uyezd,
 E village, F year, G births, H weddings, I deaths, J «Упоминания» (our people as
 godparents / mentioned), K comments1, L comments2 (archive cipher from the FamilySearch
-catalog), M link to the book's first frame, N–O when checked (`2026`, `Dec`).
+catalog), M link to the book's first frame, N–O when checked (`2026`, `Dec`), P «Who checked»
+= `Claude` (the script fills it).
 
 - First row `Statistics`: the book's totals (last numbers of each part / the clerk's
   «итого»); J empty.
-- J «Упоминания» = records where people of that village are godparents or are mentioned
-  in another village's record.
+- J «Упоминания» = records of **other** villages where people of that village are
+  godparents (восприемники in births, поручители in weddings) or are otherwise mentioned.
+  For the main village this is a separate search: read **every** record of the book
+  zoomed in for its godparents and поручители, not only the main village's own records.
+  Never leave the main village's J empty: if nothing is found, put 0 (cyan) with a
+  comment on what was read (e.g. `рожд. 1–75 и браки 1–19 перечитаны на увеличении:
+  жители Горькухина восприемниками в записях других деревень не встречены`), and say
+  so if the book records no godparents or no поручители at all (Ладино 1764, 1765).
 - Village names as the user confirmed them (Ладино: Хмелище, Биберева, Антипова, Проходова,
   Ровнова, Трушева); a doubtful reading — ask the user, do not guess in the sheet.
 - Then **one row per village**: the main village (no fill in E), then each other village of
@@ -111,29 +121,36 @@ catalog), M link to the book's first frame, N–O when checked (`2026`, `Dec`).
   the grey colour already says it. Doubtful records go in a comment too (e.g. on a 0 cell:
   `death No.96 — крестьянин Лихаревой, деревня не названа`).
 - If the user already made a row for the year (often Statistics + main village with the
-  link), keep its link and replace the rows.
+  link), keep its link and replace the rows. If the year has no row yet, the script inserts
+  the new block itself next to the nearest year of the same parish, in the parish's order
+  (Ладино is descending: 1772 goes right before 1771) — no placeholder row needed.
 
-Edit with `scripts/ods_status_rows.py` (JSON spec described at its top) on a copy in the
-scratchpad: copy the .ods there, run the script, check the result with
-`soffice --headless --convert-to csv` (rows and numbers), then put it back over the
-original only if the original's md5 has not changed since the copy (the user may have it
-open — a `.~lock.metric_books_status.ods#` file means: ask first). Tell the user what
-was unclear.
+Edit with `scripts/status_rows.py` (JSON spec described at its top; run with the system
+`/usr/bin/python3`, which has openpyxl, without `-I`) on a copy in the scratchpad: copy the
+.xlsx there, run the script, check the result with openpyxl (rows, numbers, fills, comments),
+then put it back over the original only if the original has not changed since the copy
+(`cmp`) **and** there is no `.~lock.metric_books_status.xlsx#` next to it — the lock means the user has it open (a save
+there would overwrite your rows): stop and ask first. Make the lock check its own `&&`
+condition of the copy command, not a separate `ls`. Tell the user what was unclear.
 
 **Sheet `funds_status`** of the same file — the registry of reviewed delos: add one row per
 delo (Год, месяц of the review, Архив, Архив расшифровка, Фонд, Опись, Дело, Год дела,
 Описание, Кто просматривал = `Claude (FamilySearch онлайн)`, Опись дела есть?, Что искал,
 Что нашел — the file names from step 5, separated by «; », Коммент — DGS, frames and link, ссылка
 на HDD — folder once the user has downloaded, Оцифрован? — `metric_books_status`). Script:
-`scripts/funds_status_add.py in.ods out.ods rows.json` (same copy-check-replace routine).
-If the delo already has a row, update it instead of adding a second one. The md registry
+`scripts/funds_status_add.py in.xlsx out.xlsx rows.json` (same copy-check-replace routine).
+If the delo already has a row (same Архив + Фонд + Опись + Дело), the script replaces it
+instead of adding a second one. The md registry
 `reviewed_documents.md` is kept too — both, always.
 
 ## 5. File names for the user's downloads
 
 At the end print, in the console, one name per record the user should download (main
 village hits; never the statistics-only villages), sorted by type (birth, wedding, death)
-and inside by date. Model: the files in `sources/pskov/1760-1770_metric_Ladino_Voskresensk/`.
+and inside by date. Model: the files in `sources/pskov/1760-1782_metric_Ladino_Voskresensk/`.
+When the user has downloaded them, put that folder into «ссылка на HDD» (funds_status) and
+the log, and take the user's spelling from the downloaded file names (e.g. `sel.Dobrikhi`
+for a `???` bit) back into the sheet comments and `reviewed_documents.md`.
 
 ```
 1770.03.01_No.13_birth_sel.Gorkukhina.Avdotya.dvor.checl.MarkPavlov_upom.sel.Pavlova.YarinaMaseeva_LadinoVoskresensk
@@ -143,18 +160,27 @@ and inside by date. Model: the files in `sources/pskov/1760-1770_metric_Ladino_V
   `birth` / `wedding` / `death`;
 - then who: `sel.Gorkukhina` / `der.Khmelishche` (place as written, transliterated),
   the child, the father or mother; for a death the deceased (`vdova.MelaniaEvtihieva`,
-  `dvor.chel.zhena.UstinyaRomanova`);
+  `dvor.chel.zhena.UstinyaRomanova`), then **always the age** as its own part:
+  `_36y` (years), `_5ned` (недель), as the record gives it —
+  `1781.08.15_No.41_death_sel.Gorkukhina.FedorNazariev_36y_LadinoVoskresensk`,
+  `1781.02.06_No.14_death_sel.Gorkukhina.Agrippina.Miron_1y_LadinoVoskresensk`;
 - `.` joins what belongs together (place → person, child → father, `husb.Yakov`,
   `dvor.chel` when the record says дворовый человек); `_` separates the parts;
   no spaces; names as one CamelCase word (`TrofimFedorov`);
 - each godparent or other mentioned person as `_upom.<Name>` (with its place if from
-  another village: `_upom.sel.Pavlova.YarinaMaseeva`); a record where our villager is
-  only a godparent starts with `upom.`: `1766.06.15_No.23_birth_upom.sel.Gorkukhina.ArtemiyGordeev`;
-- unreadable bits `???`; end `_<Parish>` (`_LadinoVoskresensk`); no extension (the user adds it).
+  another village: `_upom.sel.Pavlova.YarinaMaseeva`); **always the event first (its
+  village and people), every `_upom.` after it** — also when our villager is only a
+  godparent: `1774.06.16_No.30_birth_der.Khmelishche.Tikhon.SemenIgnatiev_upom.Kholm.kupets.StepanAndreevZakharov_upom.sel.Gorkukhina.vdova.MarfaVasilieva_LadinoVoskresensk`
+  (never `…_birth_upom.sel.Gorkukhina…_der.Khmelishche…`);
+- a doubtful word gets **one** `?` right after it: `YakovMarkov?`, `der.Ivahnova?`, or the
+  read part plus `..?` (`Mar..?`); `???` only for a word not read at all; end `_<Parish>`
+  (`_LadinoVoskresensk`); no extension (the user adds it).
 
-Read the godparents on the zoomed record before writing the name. Unreadable bits of a
-main-village record go in as `???`. A record of **another village** — even a half-read one
-— gets no file name and nothing in «Что нашел»: it is a grey statistics cell only.
+Read the godparents on the zoomed record before writing the name. A record of **another
+village** — even a half-read one — gets no file name and nothing in «Что нашел»: it is a grey
+statistics cell only. Exception: a village of the site's places list («а вдруг», e.g. 1773
+wedding No. 3, a bride from Мышина of the same owner as our Мышино) is potentially ours —
+give it a file name and an ordinary (cyan) cell, like the main village.
 Before saying «деревня не названа», zoom in: a short or superscript-heavy word after
 «деревни» may be the name (1771 No. 96: «Хрестов…», misread at first as «крестьянин»);
 if it is not our village, it is statistics.

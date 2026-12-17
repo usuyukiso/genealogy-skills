@@ -17,8 +17,9 @@ Oder direkt: `/familysearch-film-reader <Link> <Dorf>`.
 ## Ergebnis
 
 - Eintragsnummern nach Teilen (Geburten, Ehen, Todesfälle) mit der Aufnahme zu jedem; die Paten in diesen Einträgen.
+- Einträge anderer Dörfer, in denen Bewohner Ihres Dorfes Paten oder Trauzeugen sind (Spalte «Упоминания»; wenn keine — 0 mit Kommentar).
 - Eine Tabelle für die anderen Dörfer desselben Gutsbesitzers: nur Eintragsnummern, als Statistik.
-- Zeilen in `sources/main_docs/metric_books_status.ods`: Summen des Buches und eine Zeile je Dorf, Eintragsnummern in Zellkommentaren, reine Statistik grau.
+- Zeilen in `sources/_main_docs/metric_books_status.xlsx`: Summen des Buches und eine Zeile je Dorf, Eintragsnummern in Zellkommentaren, reine Statistik grau.
 - Fertige Dateinamen für die Einträge, die Sie herunterladen (`1771.02.24_No.10_birth_sel.Gorkukhina…_LadinoVoskresensk`).
 - Zweifelhafte Einträge (z. B. ein Bauer desselben Besitzers ohne Dorfnamen).
 - Ein Eintrag im Durchsichtsprotokoll `internal/checks/reviewed_documents.md`. Die Website wird nicht geändert.
