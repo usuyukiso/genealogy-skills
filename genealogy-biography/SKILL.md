@@ -274,7 +274,8 @@ to its `related_people` and «Связанные персоны».
 - `D` — a concrete file or document (local scan/PDF, the compiler's notes, a certificate).
   **For now `D` sources are not published:** create no `D` pages, put no `[D…]` links on
   the site and copy no scans/PDFs into `docs/`. If an archive record has a local scan,
-  write on its `A` page: «Скан документа есть у составителя в личной коллекции.» Facts
+  write on its `A` page, in the bottom section «Названия файлов»: «Скан документа есть у
+  составителя в личной коллекции (файл `…`).» Facts
   from the compiler's notes are attributed in the text («по заметкам составителя»),
   without a link; in a table's source column write «заметки составителя». Unpublished
   `D` pages and files are kept in `unpublished/` at the project root — don't link to them.
@@ -309,7 +310,6 @@ accessed: "<today, YYYY-MM-DD>"
 **Полное описание:** <full readable citation: archive, ф., оп., д., л., document title, part, year, record number>
 
 <One line on what the record is about, e.g. "Крещение Александра, Е. А. Лапина — восприемница".>
-В личной библиотеке автора сайта документ хранится как файл `<original code>.<ext>`.   (if known)
 Скан: Яндекс Архив, <URL>
 
 Графы бланка (номера граф — те, что в таблице ниже):    (when the record is a table)
@@ -333,6 +333,12 @@ accessed: "<today, YYYY-MM-DD>"
 ## Связанные персоны
 
 - [P1000]
+
+## Названия файлов {#fayly}
+
+??? note "Показать названия файлов и папок"
+
+    В личной библиотеке автора сайта документ хранится как файл `<original code>.<ext>`.
 ```
 
 - **Text origin label.** The line before the quoted text always says where the text comes
@@ -382,7 +388,8 @@ accessed: "<today, YYYY-MM-DD>"
   «вероятно». State only what the entries themselves show.
 - **Decode archive codes** into a readable citation using `references/terms.md`, and keep
   the original code as the file name in the author's library, with its extension:
-  «В личной библиотеке автора сайта документ хранится как файл `<code>.<ext>`.» Never
+  «В личной библиотеке автора сайта документ хранится как файл `<code>.<ext>`.» — in the
+  bottom section «Названия файлов» (source-page skill, § 2). Never
   write a bare `[исходный код: …]`.
 - **Keep the original spelling in transcripts.** A reading of a pre-1918 scan keeps ъ, ѣ, і,
   ѳ, ѵ and old endings exactly as written («Иванъ Ивановъ», «Алексѣева», «третій»,

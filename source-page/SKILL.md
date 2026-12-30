@@ -102,14 +102,25 @@ of the delo / which village / which household>.
 
 <one or two lines: what the record is about — only what the document shows>
 
-Сканы есть у составителя в личной коллекции: папка `…/archive 5/`, файл
-`2026-04-09 15-02-39.HEIC`, левая страница (л. 185 об.), верхняя половина.
-
 ## <sections: headings, the record, residents, notes, comparison>
 
 ## Связанные персоны
 - [P…]
+
+## Названия файлов {#fayly}
+
+??? note "Показать названия файлов и папок"
+
+    Сканы есть у составителя в личной коллекции: папка `…/archive 5/`, файл
+    `2026-04-09 15-02-39.HEIC`, левая страница (л. 185 об.), верхняя половина.
 ```
+
+- **Scan file and folder names go to the very bottom** (user, 2026-12-26: technical, for the
+  compiler): section «Названия файлов», always last, below «Связанные персоны», one closed
+  `??? note` block, content indented by 4 spaces (tables and lists too). Nothing about files at
+  the top of the page or in the text labels. What a reader needs stays in the text: where the
+  scan is published (FamilySearch, Яндекс Архив URL, Память народа), neighbouring villages.
+  Only tables where the file is a column of the record list (general delo pages) keep it.
 
 - **Title**: year first (`document_date`), then archive and reference, then what it is;
   neutral (the document, not the person's story). Exceptions: `W` and `DB` titles have no
@@ -126,7 +137,8 @@ of the delo / which village / which household>.
   name already in the title («рождение Марии Почеревиной») is fine as is. Changing only
   the name form in a title does not remove `verified:`.
 - **Archive codes** decoded into a readable citation; the original file code goes into
-  «В личной библиотеке автора сайта документ хранится как файл `…`».
+  «В личной библиотеке автора сайта документ хранится как файл `…`» in the bottom section
+  «Названия файлов».
 - The citation must stand on its own: name archive, fond, delo, book fully; «то же дело,
   что [A…]» only as an extra.
 - **Previous / next known year** (`family_list:`). A page that gives the **list of families
