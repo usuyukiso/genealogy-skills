@@ -17,8 +17,16 @@ A Год · B Месяц (English month name as in the sheet: `June`; or a word 
 `переезд`, `work`, `military service` … — reuse the words already in the sheet) ·
 F Country (`Российская империя`, `РСФСР`, `СССР`, `Россия`) · G Region · H Place ·
 I Church / parish / ZAGS · J Звание (status as written: `ссыльнопоселенец`, `крестьянин`) ·
-K Кто — the person **exactly as other rows spell him** (`Почеревин Егор Дмитриевич`) ·
-L ФИО как в документах (the name as the document writes it) · O Комментарий (the event in
+K Кто — **one fixed form for filtering**: modern «Фамилия Имя Отчество» with a full
+patronymic, the same in every row of that person whatever the document says, also before
+1917 (`Почеревин Егор Дмитриевич`, `Винник Филипп Романович`; not «Филипп Романов», not
+«Иоанн»). If the person already has rows, copy their K exactly ·
+L ФИО как в документах — **the name as this document writes it, put in the nominative
+case**: the document's spelling, surname form, patronymic form and old letters
+(`Филиппъ Романовъ Винникъ`, `Почеревинъ Егоръ`), but «Филиппа Романова Винника» →
+`Филиппъ Романовъ Винникъ`; two forms in one document → both, `; ` between them
+(`Филиппъ Романовъ Винникъ; Филиппъ Романовъ Винниченко`). Empty only when the document does not name the person (say so in O:
+«по имени не назван») · O Комментарий (the event in
 a few words; a range or «около» goes here) · P Источник (scan file name or Yandex
 Archive / forum URL) · Q Комментарий2 (the user's free notes — don't touch) ·
 **R Сайт (код источника)** `[A1011]`, several codes in a row `[A1005][A1006]`, or
