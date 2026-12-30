@@ -211,6 +211,19 @@ real title, describe the delo in plain words, uncoloured. Facts read on the cove
 - **Forms and lists as tables**, columns as in the original, one entry per row; group by
   household with `###` headings («### Деревня Горелик, двор 388 (л. 47 об.)»). Long lists:
   wrap in `<div class="dense-rows" markdown> … </div>` for tight rows.
+- **Records up to and including 1719: line by line, never as one solid paragraph** (user,
+  2026-12-30). Every transcript of a pre-1720 record (писцовые and переписные книги, сказки
+  of the I revision) is a table with one row per manuscript line, broken exactly where the
+  scan breaks (check the scan, don't guess), so the reading can be compared with it:
+  - columns `| Строка записи | Текст |`; if the record runs over a page turn —
+    `| Лист, строка записи | Текст |`, with the leaf only in the first row of each page
+    («482, 1», «2», … «482 об., 1»);
+  - a word split between lines keeps a hyphen («крестья-» / «нина»); «…» before the first
+    words when the record starts in the middle of a line;
+  - inside `> `, wrapped in `<div class="dense-rows" markdown> … </div>`; add «построчно, как
+    на скане» to the label line. Models: A1324, A1333.
+  - Short excerpts with gaps (A1290) stay as quotes. For later records written as solid
+    text do the same when the scan is at hand and its lines are readable.
 - **Notes don't go into table cells** («[так в расшифровке…]» widens the column) — put
   them in «Пояснения к прочтению».
 - **Headings of the book as written**: for a census or revision, quote the chain of
