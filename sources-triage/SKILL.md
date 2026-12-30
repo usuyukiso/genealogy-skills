@@ -15,7 +15,7 @@ before it is done, and nothing done stays in the working area.
 | Folder | What goes there |
 |---|---|
 | `sources/_people_added/<year>_<person>/` | person folders (`1859_pocherevin_egor_dmitriev`) whose documents are all on the site **and** in the chronology |
-| `sources/_places_added/<subfolder>/` | village / parish material fully entered: `pskov_ispoved_all` (a whole roll / delo), `pskov_ispoved_only_my` (frames of chosen villages), `pskov_metric_all`, `pskov_metric_only_my`, `pskov_revision_all`, `pskov_revision_only_my`; ask before inventing a new subfolder |
+| `sources/_places_added/<all_references\|only_my_references>/<region>/<kind>/` | village / parish material fully entered. `all_references/` — a whole roll / delo; `only_my_references/` — frames of our villages only. Region: `pskov`, `vinniki`, `sakhalin`. Kind: `ispoved`, `metric`, `revision`, `perepis` (pskov), `krest_bank` (vinniki — Peasant Land Bank delos). E.g. `_places_added/all_references/pskov/ispoved/`, `_places_added/only_my_references/vinniki/krest_bank/`. Look at `ls -R sources/_places_added` first (the user may add subfolders); ask before inventing a new one |
 | `sources/_checked_negative/<name>/` | material that was reviewed and has **none of our people** (negative results). Give the folder a name that says what it is, e.g. `1736-1758_ispoved_GAPO_ELENA_vrode_net_moih_dereven` |
 | stays where it is | anything not read through, not identified, or with open questions (e.g. `TODO/`, «глянул по диагонали») |
 
@@ -99,7 +99,7 @@ After the user's yes:
 
 ## 6. Rules
 
-- Back up a spreadsheet before writing to it: `sources/backup/_backup_<name>_<date>.xlsx`.
+- Back up a spreadsheet before writing to it: `sources/backup/_backup_<name>_<date>.xlsx`. Keep at most **three** backups per spreadsheet: after making a new one, delete the oldest of that name (user's rule, 2026-12-19). This is the one exception to «never delete».
 - If a spreadsheet has a lock file next to it (`.~lock.<name>#`), the user has it open: stop and ask.
 - Spreadsheets are `.xlsx` (since 2026-12-16 `metric_books_status` too).
 - Never move or publish anything outside `sources/`; this skill does not publish.
