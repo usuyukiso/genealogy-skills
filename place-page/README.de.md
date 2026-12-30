@@ -4,7 +4,7 @@ Sprachen: [English](README.md) / [Русский](README.ru.md) / [Україн�
 
 Teil der Sammlung [genealogy-skills](../README.de.md).
 
-Erstellt oder ordnet die Seite eines Dorfes (Ortes) der Familiengeschichts-Website so, dass sie zeitlich gelesen werden kann: zuerst die Kirchengemeinde nach Zeiträumen, dann die Verwaltungsgliederung vor 1917 nach Zeiträumen (die „Guba“ des 18. Jahrhunderts, dann Kreis und Wolost), eine Tabelle aller Erwähnungen des Dorfes in Dokumenten nach Jahren — wie es genannt wird und in welcher Guba — und die Schlüsse des Verfassers (zum Beispiel ein älterer Name des Dorfes) unter eigenen Überschriften, auf die Quellenseiten verweisen können.
+Erstellt oder ordnet die Seite eines Dorfes (Ortes) der Familiengeschichts-Website so, dass sie zeitlich gelesen werden kann: zuerst die Kirchengemeinde als kurze Liste nach Jahren, dann die Verwaltungsgliederung als Liste nach Jahren (die „Guba“ des 18. Jahrhunderts, dann Kreis und Wolost, dann nach 1917), ein eigener Abschnitt mit einer Tabelle aller Erwähnungen des Dorfes in Dokumenten nach Jahren — wie es genannt wird und in welcher Guba — und die Schlüsse des Verfassers (zum Beispiel ein älterer Name des Dorfes) unter eigenen Überschriften, auf die Quellenseiten verweisen können.
 
 ## Wie starten
 
@@ -18,7 +18,7 @@ Oder direkt: `/place-page <Dorf>`.
 
 ## Was herauskommt
 
-- Eine Seite `docs/places/PLC…-<slug>.md` in fester Reihenfolge: erster Absatz, Kirchengemeinde, Gliederung vor 1917 nach Zeiträumen, Erwähnungen nach Jahren, Schlüsse, nach 1917, Personen, Quellen.
+- Eine Seite `docs/places/PLC…-<slug>.md` in fester Reihenfolge: erster Absatz, Kirchengemeinde, Gliederung vor und nach 1917 nach Jahren, Erwähnungen nach Jahren, Schlüsse, Personen mit eigener Seite, Quellen. Alle übrigen Bewohner stehen im Namensregister; die Seite verweist nur darauf.
 - Ein Abgleich der Nachbardörfer: die Reihenfolge der Einträge in den Zählungen wird mit den «Списки населённых мест» 1872–77 und der Karte von 1786 verglichen — hilft, ein unlesbares oder umbenanntes Dorf zu erkennen.
 - Ortsverzeichnis und Menü abgeglichen; Website im strengen Modus gebaut.
 

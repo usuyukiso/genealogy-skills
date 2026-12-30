@@ -1,6 +1,6 @@
 ---
 name: place-page
-description: Create, restructure or extend a settlement (place) page of the family-history MkDocs site in family_tree_github/docs/places/PLC1000-<slug>.md — first paragraph with the guberniya and dated parish, the church parish by period first, then the pre-1917 administrative division split by period (18th-century губа/засада/вотчина, then uyezd/volost/stan and «Списки населённых мест»), a table of every mention of the place in documents by year (name as written, губа, source), the compiler's conclusions under their own anchored headings (e.g. an old name of the village), people connected with the place, and the places index and menu kept in sync. Use when the user asks to make, fix or tidy a village page (страница деревни, населённого пункта, «на странице Горелика сделай…», «список всех упоминаний по годам», «церковный приход», «как называлась деревня раньше»). Linking a person to a place inside a biography is genealogy-biography, which follows these rules.
+description: Create, restructure or extend a settlement (place) page of the family-history MkDocs site in family_tree_github/docs/places/PLC1000-<slug>.md — first paragraph with the guberniya and dated parish, the church parish first as a short list by year, then the administrative division as a list by year (губа/волость/уезд in italics, same division merged into one range) and «Списки населённых мест», a separate section with a table of every mention of the place in documents by year (name as written, source), the compiler's conclusions under their own anchored headings (e.g. an old name of the village), people with their own pages (everyone else goes to the name index), and the places index and menu kept in sync. Use when the user asks to make, fix or tidy a village page (страница деревни, населённого пункта, «на странице Горелика сделай…», «список всех упоминаний по годам», «церковный приход», «как называлась деревня раньше»). Linking a person to a place inside a biography is genealogy-biography, which follows these rules.
 ---
 
 # Place page
@@ -37,38 +37,55 @@ sources: [A1292, M1000, A1275, …]
    the years it is attested, who of ours lived there. No modern district here (that goes to
    «После революции 1917 года»).
 2. **`## Церковный приход`** — right after the first paragraph (user, 2026-11-07: «это
-   важный блок»). Table `| Годы | Церковь | Как известно | Источник |`, one row per period,
-   **every** known mention: confession lists, weddings, baptisms, deaths. A record that
-   lists the village but not the church gets a row saying so. Facts from the compiler's
-   notes: «по заметкам составителя», no ID. Mirror in `parish_before_1917:`.
-3. **`## Административное деление` → `### До революции 1917 года`**, split by period with
-   the years in `####` headings, newest first:
-   - `#### Конец XVIII века – 1917 год: Опочецкий уезд` — the line «Дер. X — волость, уезд,
-     **губерния** (по <source> <year> [ID])», the «Списки населённых мест» row (quoted
-     table with neighbouring entries, scan link), the earliest document of this period.
-   - `#### 1709 – 1770-е годы: Ильинская губа Вороницкой дворцовой вотчины` — list by year
-     with sources (census, revisions). The compiler's own map (GeneaBits [W1007]) may be a
-     source for the губа in 1745 and 1763.
+   важный блок»), always its own section before the administrative division. A **short
+   list, not a table** (user, 2026-12-30), usually 1–2 churches, one line per church, oldest
+   first: `- **1754–1774** — *Георгиевская церковь пригорода Воронича* — исповедные росписи
+   [A1048][A1051]`. The years run from the first to the last document naming the church;
+   a record that names no church says so and does not extend the range. Longer explanations
+   go in one short paragraph under the list. Unknown → «В имеющихся источниках не указан.»
+   Facts from the compiler's notes: «по заметкам составителя», no ID. Mirror in
+   `parish_before_1917:`.
+3. **`## Административное деление`** — first the line «Кратко, по годам; цитаты из
+   документов — в разделе [«Упоминания в документах по годам»](#upominaniya).» (left out
+   when the page has no mentions section), then
+   **`### До революции 1917 года`** — opens with a **list by year**, oldest first, no prose before it (user, 2026-12-30: running text was unreadable):
+   `- **1876–1895** — *Вороницкая волость, Опочецкий уезд, Псковская губерния* — метрические
+   книги [A1123][A1103]`. The division itself (губа, стан, волость, уезд, губерния) is in
+   *italics*; years with the same division are merged into one range; long quotes don't go
+   here but into the mentions table (4).
+   - The compiler's own map (GeneaBits [W1007]) may be a source for the губа in 1745 and 1763.
    - The official division is the user's to state: don't overwrite it on your own; if
      unknown, write only what documents say and ask.
-4. **`#### Упоминания в документах по годам {#upominaniya}`** — table
-   `| Год | Как записано в документе | Губа | Источник |`, one row per document, quoting
-   how the place is named, so that name changes and conflicting divisions are visible.
-   In «Губа» put what the document itself says (heading or text) or derives from it
-   («той же губы», что …); otherwise «—». Close with a short summary («Ильинскую губу
-   называют …; Богородицкую — только …»). Names on maps in the nominative, as written.
-5. **Conclusions of the compiler** — each under its own `####` heading with an anchor,
-   e.g. `#### Горелик и Пентехово (вывод составителя) {#gorelik-pentekhovo}`, stating the
+   - The «Списки населённых мест» row (quoted table with neighbouring entries, scan link) and
+     the 1895 dictionary go under their own heading `#### Деревня в 1872–77 и 1895 гг.`
+   - Conflicting divisions: one short summary paragraph under the list («Ильинскую губу
+     называют …; Богородицкую — только …»).
+4. **`### После революции 1917 года`** — the same list format: later divisions, modern
+   district; a Familio card is linked directly
+   («[карточка Familio](https://familio.org/settlements/…)»), with no `W` page. Never link
+   nashipredki.com.
+5. **`## Упоминания в документах по годам {#upominaniya}`** — its own section after the
+   whole division (user, 2026-12-30), opening with «Как деревня названа в каждом документе
+   и кто в ней записан.» Table `| Год | Как записано в документе | Источник |`, one row per
+   document (the 1872–77 list included), quoting how the place is named, so that name
+   changes and conflicting divisions are visible. No «Губа» or «Уезд» column: the division
+   the document itself names (heading or text) stays in the quote, in **bold**; one that
+   only follows from it («той же губы», что …) is explained in the same cell. Names on maps
+   in the nominative, as written. No documents → no section.
+6. **Conclusions of the compiler** — right after the table, each under its own `###`
+   heading with an anchor, e.g.
+   `### Горелик и Пентехово (вывод составителя) {#gorelik-pentekhovo}`, stating the
    evidence (documents, map) and labelled as the compiler's view («составитель считает…»,
    «возможно…»). Source pages link to the anchor: «Доводы составителя — на странице
    Горелика».
-6. **`### После революции 1917 года`** — later divisions, modern district; a Familio card
-   is linked directly («[карточка Familio](https://familio.org/settlements/…)»), with no
-   `W` page. Never link nashipredki.com.
 7. **`## Люди`** — `### Персоны с отдельной страницей` (one line each: connection, years,
-   sources) and `### Другие жители и связанные люди` (table `| Имя | Связь с местом |
-   Источник |`, alphabetical by given name when there are no surnames; patronymics added by
-   the compiler go in brackets with a note).
+   sources). **No table of other residents** (user, 2026-12-30: these are mostly chance
+   people, the name index is enough). If there are such people, one line without a heading:
+   «Другие жители и связанные люди — см. [Указатель имён](../people/index.md).» The people
+   themselves go into `docs/people/index.md` with the village, years and sources (link the
+   village by its PLC ID when there is no biography to link); a household may share one
+   entry under its head. Before removing an old table, check that everyone in it is in the
+   index. The number next to a village in the menu counts only `people:`.
 8. **`## Источники`** — list of IDs, plus the Familio link.
 
 ## Rules
@@ -123,7 +140,7 @@ sources: [A1292, M1000, A1275, …]
   section has no second church. A census or revision that names no church does not make the
   line solid. A monastery named as the owner is not a parish. Write such a mention
   everywhere: the source page of the village («**Церковь губы.**», with quote and leaf), the
-  place page (list of mentions «В документах» and «Церковный приход»), the tooltip — each
+  place page («Упоминания в документах по годам» and «Церковный приход»), the tooltip — each
   time saying that it is indirect («косвенное указание»).
 - `cd family_tree_github && .venv/bin/mkdocs build --strict` — fix every warning.
 - Restructuring an existing page: keep all its content and sources; only regroup.

@@ -4,7 +4,7 @@ Languages: [English](README.md) / [Русский](README.ru.md) / [Україн
 
 Part of the [genealogy-skills](../README.md) set.
 
-Makes or tidies a village (settlement) page of the family-history website so that it reads in time order: the church parish by period first, then the administrative division before 1917 by period (the 18th-century губа, then uyezd and volost), a table of every mention of the village in documents by year — how it was named and in which губа — and the compiler's conclusions (for example, an older name of the village) under their own headings that source pages can link to.
+Makes or tidies a village (settlement) page of the family-history website so that it reads in time order: the church parish first as a short list by year, then the administrative division as a list by year (the 18th-century губа, then uyezd and volost, then after 1917), a separate section with a table of every mention of the village in documents by year — how it was named and in which губа — and the compiler's conclusions (for example, an older name of the village) under their own headings that source pages can link to.
 
 ## How to start
 
@@ -18,7 +18,7 @@ Or start it directly: `/place-page <village>`.
 
 ## What you get
 
-- A page `docs/places/PLC…-<slug>.md` in a fixed order: first paragraph, church parish, division before 1917 by period, mentions by year, conclusions, after 1917, people, sources.
+- A page `docs/places/PLC…-<slug>.md` in a fixed order: first paragraph, church parish, division before and after 1917 by year, mentions by year, conclusions, people with their own pages, sources. Other residents go to the name index; the page only links to it.
 - A check of neighbouring villages: the order of entries in censuses compared with the «Списки населённых мест» 1872–77 and the 1786 map — helps to identify an unread or renamed village.
 - The places index and the menu kept in sync; the site built in strict mode.
 

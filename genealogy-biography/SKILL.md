@@ -515,7 +515,7 @@ root lands in the tab «Другие»: the Vinnik family → «Харьковс
 origin is not known gets `tree_branch: "Неустановленное происхождение"` (Егор Почеревин,
 P1001): the hook shows him as a root in that tab too, besides next to his wife.
 
-**Places.** The structure of a place page (parish first, division by period, mentions
+**Places.** The structure of a place page (parish first, division as a list by year, mentions
 by year, anchored conclusions, index and menu) is in the **place-page** skill — load it
 when you create or change a place page. Settlements have pages `docs/places/PLC1000-<slug>.md` (list them with
 `next_id.py list`). When the person lived in, was born in or was otherwise connected to a
@@ -523,28 +523,29 @@ settlement that has a page:
 - add its ID to the person's front matter `places: [PLC1000]` and link the first mention
   in «Краткие сведения»: `[д. Шевелёвка](PLC1000)`;
 - on the place page, add the person to «Персоны с отдельной страницей» (one line: the
-  connection and sources) and to `people:` in its front matter; add the other people from
-  the name index who are connected to the place to the table «Другие жители и связанные
-  люди» (alphabetical: `| Фамилия Имя Отчество | связь с местом | [A1000] |`);
+  connection and sources) and to `people:` in its front matter. Other people connected to
+  the place go only into the name index, with the village named in their entry; the place
+  page just says «Другие жители и связанные люди — см. [Указатель имён](../people/index.md).»
+  (user, 2026-12-30);
 - documentary mentions of the place's administrative division go under «До революции
   1917 года» / «После революции 1917 года», quoted with sources. The official pre-1917
   division is written by the user — never fill or overwrite it yourself.
 - **«Церковный приход» comes first**, as its own `## Церковный приход` section right
   after the intro paragraph, before «Административное деление» (user, 2026-11-07: «это
-  важный блок»). It is a table `| Годы | Церковь | Как известно | Источник |` listing
-  **every** known mention of the parish by period — which church the villagers confessed,
-  married, were baptised in — with sources; facts from the compiler's notes are marked
+  важный блок»). It is a short list by years, not a table (user, 2026-12-30; format in the
+  place-page skill): `- **1754–1774** — *церковь* — документы [A…]`; facts from the compiler's notes are marked
   «по заметкам составителя» with no ID. Mirror it in `parish_before_1917:` in the front
   matter (`"1754–1774: Георгиевская церковь пригорода Воронича"`). Whenever a new record
-  names a parish, add a row. Example: PLC1015 (Горелик).
-- **Split «До революции 1917 года» by period** with `####` headings carrying the years,
-  newest first, e.g. «Конец XVIII века – 1917 год: Опочецкий уезд» (uyezd, volost, stan,
-  «Списки населённых мест») and «1709 – 1770-е годы: Ильинская губа Вороницкой
-  дворцовой вотчины» (губа/засада/вотчина of the 18th century). After them —
-  `#### Упоминания в документах по годам {#upominaniya}`: a table `| Год | Как записано в
-  документе | Губа (or other division) | Источник |`, one row per document, quoting how
-  the place is named, so that name changes and conflicting divisions are visible. A
-  compiler's conclusion about the place (e.g. an old name) gets its own `####` heading
+  names a parish, add a line or widen the years. Example: PLC1015 (Горелик).
+- **«До революции 1917 года» opens with a list by year**, oldest first (user, 2026-12-30):
+  `- **1876–1895** — *волость, уезд, губерния* — документы [A…]`; the division in italics,
+  years with the same division merged into one range. After the whole division (also after
+  «После революции 1917 года») comes a separate section
+  `## Упоминания в документах по годам {#upominaniya}`: a table `| Год | Как записано в
+  документе | Источник |`, one row per document, quoting how the place is named, with the
+  губа or other division in bold inside the quote, so that name changes and conflicting
+  divisions are visible. A
+  compiler's conclusion about the place (e.g. an old name) gets its own `###` heading
   with an anchor, so source pages can link to it («Доводы составителя — на странице …»).
 A Familio settlement card gets **no** `W` source page: link it directly on the place page
 («[карточка деревни на сайте Familio](https://familio.org/settlements/…)»).
